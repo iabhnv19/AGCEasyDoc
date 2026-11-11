@@ -46,7 +46,7 @@ AGC EasyDoc is built with modern Android development practices:
 - **Navigation:** Custom Composable navigation via `AppNav.kt`.
 - **Export & Print:** PDF generation (`PdfMetadataWriter.kt`, `PrintUtils.kt`) and image processing (`ImageUtils.kt`).
 
-Key directories under `app/src/main/java/com/example/agceasydoc/`:
+Key directories under `Lazzy`:
 - `data/`: Database entities, DAO, ViewModel, and data models.
 - `screens/`: Compose UI screens (`HomeScreen.kt`, `CustomizeDocScreen.kt`, `DocumentPreview.kt`, etc.).
 - `nav/`: Navigation graph (`AppNav.kt`).

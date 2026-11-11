@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.agceasydoc"
+    namespace = "com.Lazzy.agceasydoc"
     compileSdk {
         version = release(36)
     }
