@@ -291,6 +291,62 @@ class DocumentViewModel : ViewModel() {
         currentDocumentId.value = null
     }
 
+    fun createAttendanceSheetTemplate() {
+        val currentDate = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
+        val refNumber = " "
+        val headerRow = listOf("S.No.", "      Name       ", "Univ.Roll No.", "Branch/Sem", " Signature ")
+        val dataRows = List(15) { i -> listOf((i + 1).toString(), "", "", "", "") }
+        val allCells = listOf(headerRow) + dataRows
+
+        document.value = DocumentData(
+            title = "(Attendance Sheet)",
+            department = " ",
+            showRefNo = true,
+            showDate = true,
+            refNo = refNumber,
+            date = currentDate,
+            bodyBlocks = emptyList(),
+            signatures = emptyList(),
+            table = TableData(
+                title = "",
+                rows = allCells.size,
+                columns = 5,
+                cells = allCells
+            ),
+            signatureFontSize = 12f,
+            headerLogoUri = null
+        )
+        currentDocumentId.value = null
+    }
+
+    fun createFeedbackFormTemplate() {
+        val currentDate = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
+        val refNumber = " "
+        val headerRow = listOf("S.No.", "      Name       ", "Univ.Roll No.", "Branch/Sem", "  Feedback  ")
+        val dataRows = List(15) { i -> listOf((i + 1).toString(), "", "", "", "") }
+        val allCells = listOf(headerRow) + dataRows
+
+        document.value = DocumentData(
+            title = "(Feedback Form)",
+            department = " ",
+            showRefNo = true,
+            showDate = true,
+            refNo = refNumber,
+            date = currentDate,
+            bodyBlocks = emptyList(),
+            signatures = emptyList(),
+            table = TableData(
+                title = "",
+                rows = allCells.size,
+                columns = 5,
+                cells = allCells
+            ),
+            signatureFontSize = 12f,
+            headerLogoUri = null
+        )
+        currentDocumentId.value = null
+    }
+
     fun createAiGeneratedDocument(title: String, department: String) {
         val currentDate = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(Date())
         val refNumber = "AGC/${department.take(4).uppercase()}/${System.currentTimeMillis().toString().takeLast(4)}"
