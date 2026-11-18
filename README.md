@@ -94,6 +94,12 @@ There is no account system, sign-in flow, advertising SDK, save quota, analytics
 - Delete a document after confirmation
 - Keep document content, images, tables, and signatures together in the saved record
 
+### Templates
+
+- Choose from pre-built institutional templates on the home screen
+- **Attendance Sheet**: Pre-configured with a 15-row attendance table (`S.No.`, `Name`, `Univ.Roll No.`, `Branch/Sem`, `Signature`)
+- **Feedback Form**: Pre-configured with a 15-row feedback table (`S.No.`, `Name`, `Univ.Roll No.`, `Branch/Sem`, `Feedback`)
+
 ## Quick start
 
 ### Requirements
@@ -189,6 +195,13 @@ Release signing is intentionally not included in the repository. Configure signi
 3. Open the **Header** section.
 4. Enter a title and department or club name.
 5. Enable reference number and date fields if they are needed.
+
+### Use templates
+
+1. Open AGC EasyDoc.
+2. Select **Templates**.
+3. Choose between **Attendance Sheet** and **Feedback Form** from the prompt dialog.
+4. Customize cell values, save, export, or print.
 
 ### Add content
 
