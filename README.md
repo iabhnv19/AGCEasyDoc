@@ -310,7 +310,7 @@ The app uses open-source libraries for Android UI, navigation, local storage, PD
 ## Architecture
 
 ```mermaid
-%%{init: {"theme": "dark"}}%%
+%%{init: {"theme": "dark", "themeVariables": { "clusterBkg": "#1e293b", "clusterBorder": "#334155", "edgeLabelBackground": "#1e293b" }}}%%
 flowchart TD
 
 subgraph group_app["App and editing"]
