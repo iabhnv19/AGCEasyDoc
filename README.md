@@ -311,18 +311,82 @@ The app uses open-source libraries for Android UI, navigation, local storage, PD
 
 ```mermaid
 flowchart TD
-    A[MainActivity] --> B[AppNav]
-    B --> C[SplashScreen]
-    C --> D[HomeScreen]
-    D --> E[CustomizeDocScreen]
-    D --> F[RecentDocumentsScreen]
-    D --> G[SettingsScreen]
-    E --> H[DocumentViewModel]
-    H --> I[Room AppDatabase]
-    E --> J[DocumentPreview]
-    J --> K[DocumentContent]
-    J --> L[PDF export]
-    J --> M[Android Print Framework]
+
+subgraph group_app["App and editing"]
+  node_entry["App entry<br/>[MainActivity.kt]"]
+  node_splash["Splash screen<br/>[SplashScreen.kt]"]
+  node_home["Home screen<br/>[HomeScreen.kt]"]
+  node_navigation["App navigation<br/>[AppNav.kt]"]
+  node_editor["Document editor"]
+end
+
+subgraph group_content["Document content"]
+  node_model["Document model<br/>[DocumentData.kt]"]
+  node_body["Body sections<br/>[BodyBlock.kt]"]
+  node_images["Image selection"]
+  node_tables["Table data<br/>[TableData.kt]"]
+  node_signatures["Signature blocks<br/>[SignatureBlock.kt]"]
+end
+
+subgraph group_storage["Local documents"]
+  node_persistence["Document persistence"]
+  node_dao["Document DAO<br/>[DocumentDao.kt]"]
+  node_database[("Room database<br/>[AppDatabase.kt]")]
+  node_recent["Recent documents"]
+end
+
+subgraph group_output["Preview and output"]
+  node_preview["Document preview<br/>[DocumentPreview.kt]"]
+  node_printpreview["Print preview"]
+  node_pdf["PDF generation<br/>[PrintUtils.kt]"]
+  node_metadata["PDF metadata"]
+end
+
+node_user(("Android user"))
+node_downloads[("Android Downloads")]
+node_printer["Android print service"]
+
+node_user -->|"opens app"| node_entry
+node_entry -->|"starts at"| node_splash
+node_splash -->|"opens"| node_home
+node_user -->|"chooses workflow"| node_home
+node_home -->|"creates document"| node_editor
+node_editor -->|"edits"| node_model
+node_editor -->|"edits sections"| node_body
+node_editor -->|"adds images"| node_images
+node_editor -->|"edits table"| node_tables
+node_editor -->|"adds signatures"| node_signatures
+node_user -->|"saves document"| node_editor
+node_editor -->|"saves locally"| node_persistence
+node_persistence -->|"stores records"| node_dao
+node_dao -->|"uses Room"| node_database
+node_user -->|"reopens or deletes"| node_recent
+node_recent -->|"loads saved data"| node_persistence
+node_editor -->|"renders document"| node_preview
+node_user -->|"chooses output"| node_printpreview
+node_printpreview -->|"exports PDF"| node_pdf
+node_pdf -->|"writes metadata"| node_metadata
+node_pdf -->|"copies PDF"| node_downloads
+node_printpreview -->|"sends print job"| node_printer
+
+click node_entry "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/MainActivity.kt"
+click node_splash "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/onbording/SplashScreen.kt"
+click node_home "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/screens/HomeScreen.kt"
+click node_navigation "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/nav/AppNav.kt"
+click node_editor "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/screens/CustomizeDocScreen.kt"
+click node_model "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/screens/DocumentData.kt"
+click node_body "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/data/BodyBlock.kt"
+click node_images "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/screens/ImageGridPreview.kt"
+click node_tables "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/data/TableData.kt"
+click node_signatures "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/data/SignatureBlock.kt"
+click node_persistence "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/data/DocumentViewModel.kt"
+click node_dao "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/data/DocumentDao.kt"
+click node_database "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/data/AppDatabase.kt"
+click node_recent "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/screens/RecentDocumentsScreen.kt"
+click node_preview "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/screens/DocumentPreview.kt"
+click node_printpreview "https://github.com/iabhnv19/agceasydoc/blob/main/app/src/main/java/com/example/agceasydoc/screens/PrintPreviewScreen.kt"
+click node_pdf "https://github.com/iabhnv19/agceasydoc/print/PrintUtils.kt"
+click node_metadata "https://github.com/iabhnv19/agceasydoc/print/PdfMetadataWriter.kt"
 ```
 
 ### Main responsibilities
