@@ -310,42 +310,33 @@ The app uses open-source libraries for Android UI, navigation, local storage, PD
 ## Architecture
 
 ```mermaid
-%%{init: {"theme": "dark", "themeVariables": { "clusterBkg": "#1e293b", "clusterBorder": "#334155", "edgeLabelBackground": "#1e293b" }}}%%
+%%{init: {"theme": "dark"}}%%
 flowchart TD
-
-subgraph group_app["App and editing"]
   node_entry["App entry<br/>[MainActivity.kt]"]
   node_splash["Splash screen<br/>[SplashScreen.kt]"]
   node_home["Home screen<br/>[HomeScreen.kt]"]
   node_navigation["App navigation<br/>[AppNav.kt]"]
   node_editor["Document editor"]
-end
 
-subgraph group_content["Document content"]
   node_model["Document model<br/>[DocumentData.kt]"]
   node_body["Body sections<br/>[BodyBlock.kt]"]
   node_images["Image selection"]
   node_tables["Table data<br/>[TableData.kt]"]
   node_signatures["Signature blocks<br/>[SignatureBlock.kt]"]
-end
 
-subgraph group_storage["Local documents"]
   node_persistence["Document persistence"]
   node_dao["Document DAO<br/>[DocumentDao.kt]"]
   node_database[("Room database<br/>[AppDatabase.kt]")]
   node_recent["Recent documents"]
-end
 
-subgraph group_output["Preview and output"]
   node_preview["Document preview<br/>[DocumentPreview.kt]"]
   node_printpreview["Print preview"]
   node_pdf["PDF generation<br/>[PrintUtils.kt]"]
   node_metadata["PDF metadata"]
-end
 
-node_user(("Android user"))
-node_downloads[("Android Downloads")]
-node_printer["Android print service"]
+  node_user(("Android user"))
+  node_downloads[("Android Downloads")]
+  node_printer["Android print service"]
 
 node_user -->|"opens app"| node_entry
 node_entry -->|"starts at"| node_splash
