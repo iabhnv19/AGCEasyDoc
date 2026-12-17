@@ -141,46 +141,12 @@ Release signing is intentionally not included in the repository. Configure signi
 
 ## How to use
 
-### Create a document
-
-1. Open AGC EasyDoc.
-2. Select **Create New Document**.
-3. Open the **Header** section.
-4. Enter a title and department or club name.
-5. Enable reference number and date fields if they are needed.
-
-### Use templates
-
-1. Open AGC EasyDoc.
-2. Select **Templates**.
-3. Choose between **Attendance Sheet** and **Feedback Form** from the prompt dialog.
-4. Customize cell values, save, export, or print.
-
-### Add content
-
-1. Open the **Body** section.
-2. Enter the first section of text.
-3. Choose the alignment, font size, and bold state.
-4. Select **Add Body Section** for more content.
-5. Use **Images**, **Table**, and **Signatures** for optional content.
-
-### Save and reopen
-
-1. Select **Save** in the top-right corner.
-2. Wait for the confirmation message.
-3. Return to the home screen.
-4. Select **Recent Documents**.
-5. Tap a document to reopen it.
-
-The save operation is local and has no account requirement or save limit.
-
-### Delete a saved document
-
-1. Open **Recent Documents**.
-2. Select the delete icon on a document.
-3. Confirm the deletion.
-
-Deletion removes the saved Room record from the device.
+| Action | Steps |
+| :--- | :--- |
+| **Create Custom Document** | 1. Open app and select **Create New Document**.<br/>2. Enter Header title, department, reference number, and date.<br/>3. Add body content, images, table, and signatures as required. |
+| **Use Templates** | 1. Open app and select **Templates**.<br/>2. Choose **Attendance Sheet** or **Feedback Form** from the prompt dialog.<br/>3. Customize table cells, save, export, or print. |
+| **Save & Reopen Document** | 1. Tap **Save** in the top-right corner.<br/>2. Go to home screen and select **Recent Documents**.<br/>3. Tap any saved document to reopen and edit. |
+| **Delete Saved Document** | 1. Open **Recent Documents**.<br/>2. Select the delete icon on the target document and confirm deletion. |
 
 ## Document model
 

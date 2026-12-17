@@ -146,53 +146,7 @@ fun PrintButton(
                             }
                         }
 
-                        withContext(Dispatchers.IO) {
-                            val fileName = "EasyDoc_${System.currentTimeMillis()}.pdf"
-
-                            val tempFile = File(context.cacheDir, fileName)
-
-                            writePdfWithMetadata(
-                                bitmap        = bitmap,
-                                outputFile    = tempFile,
-                                documentTitle = document.title.ifBlank { "AGC EasyDoc Document" }
-                            )
-
-                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-                                val contentValues = android.content.ContentValues().apply {
-                                    put(android.provider.MediaStore.Downloads.DISPLAY_NAME, fileName)
-                                    put(android.provider.MediaStore.Downloads.MIME_TYPE, "application/pdf")
-                                    put(android.provider.MediaStore.Downloads.IS_PENDING, 1)
-                                }
-
-                                val resolver = context.contentResolver
-                                val uri = resolver.insert(
-                                    android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                                    contentValues
-                                )
-
-                                uri?.let {
-                                    resolver.openOutputStream(it)?.use { outputStream ->
-                                        tempFile.inputStream().copyTo(outputStream)
-                                    }
-                                    contentValues.clear()
-                                    contentValues.put(android.provider.MediaStore.Downloads.IS_PENDING, 0)
-                                    resolver.update(it, contentValues, null, null)
-                                }
-                            } else {
-                                val downloadsDir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS)
-                                if (!downloadsDir.exists()) {
-                                    downloadsDir.mkdirs()
-                                }
-                                val destFile = File(downloadsDir, fileName)
-                                tempFile.inputStream().use { input ->
-                                    destFile.outputStream().use { output ->
-                                        input.copyTo(output)
-                                    }
-                                }
-                            }
-
-                            tempFile.delete()
-                        }
+                        val jobTitle = document.title.ifBlank { "AGC EasyDoc Document" }
 
                         withContext(Dispatchers.Main) {
                             val printAttributes = PrintAttributes.Builder()
@@ -204,10 +158,10 @@ fun PrintButton(
 
                             printBitmapWithA4(
                                 activity      = activity,
-                                jobName       = "AGC EasyDoc",
+                                jobName       = jobTitle,
                                 bitmap        = bitmap,
                                 attributes    = printAttributes,
-                                documentTitle = document.title.ifBlank { "AGC EasyDoc Document" }
+                                documentTitle = jobTitle
                             )
                         }
 
