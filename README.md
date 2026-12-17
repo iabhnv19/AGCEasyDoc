@@ -43,62 +43,15 @@ There is no account system, sign-in flow, advertising SDK, save quota, analytics
 
 ## Features
 
-### Header
-
-- Document title
-- Department or club name
-- Optional reference number
-- Optional date
-- Institutional header artwork
-- Auto-sized header text for longer titles and department names
-
-### Body sections
-
-- Start with a body section and add more when needed
-- Edit each section independently
-- Change font size from 12sp to 24sp
-- Toggle bold text
-- Choose left, center, right, or justified alignment
-- Remove extra sections while keeping at least one section available
-
-### Images
-
-- Select images from the Android document picker
-- Add up to four images to a document
-- Preview images in a two-column grid
-- Remove individual images
-- Resize large images before preview and export to reduce memory usage
-- Handle common image rotation metadata when loading images
-
-### Tables
-
-- Enable or disable a table in the document
-- Set a table title
-- Choose the number of rows and columns
-- Edit every cell directly
-- Use the table in the rendered document preview and PDF output
-
-### Signatures
-
-- Add multiple signature blocks
-- Enter an authority label such as Dean or Coordinator
-- Align each signature left, center, or right
-- Adjust the signature font size
-- Render two left and right signatures on one row when the layout allows it
-
-### Recent documents
-
-- Save documents locally
-- View the ten most recently modified documents
-- Reopen a document for editing
-- Delete a document after confirmation
-- Keep document content, images, tables, and signatures together in the saved record
-
-### Templates
-
-- Choose from pre-built institutional templates on the home screen
-- **Attendance Sheet**: Pre-configured with a 15-row attendance table (`S.No.`, `Name`, `Univ.Roll No.`, `Branch/Sem`, `Signature`)
-- **Feedback Form**: Pre-configured with a 15-row feedback table (`S.No.`, `Name`, `Univ.Roll No.`, `Branch/Sem`, `Feedback`)
+| Feature | Description |
+| :--- | :--- |
+| **Header** | Document title, department or club name, optional reference number, date, institutional header artwork, and auto-sized header text. |
+| **Body Sections** | Multiple body blocks with independent editing, font size (12–24sp), bold toggle, and text alignments. |
+| **Images** | Select up to 4 images from device picker, preview in grid, remove images, and handle rotation metadata. |
+| **Tables** | Enable/disable table, set title, configure rows and columns, edit cells directly, and render in preview/PDF. |
+| **Signatures** | Add multiple signature blocks with authority labels, alignment options, and adjustable font size. |
+| **Recent Documents** | Save locally in Room, view 10 most recent documents, reopen for editing, and delete after confirmation. |
+| **Templates** | Quick-start institutional templates including **Attendance Sheet** and **Feedback Form** with 15 pre-configured rows. |
 
 ## Quick start
 
